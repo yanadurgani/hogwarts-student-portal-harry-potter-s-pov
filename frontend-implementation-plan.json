@@ -1,0 +1,541 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "GreenGrid Exchange – Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "summary": "Implement global UI design system with dark theme, layout shell, and typography",
+      "acceptanceCriteria": [
+        "All pages use #1E1E1E or #242424 as the base background",
+        "Card components use #2C2C2C background",
+        "Interactive elements use #3FAF7F (green) and #4A90E2 (blue) as accent colors",
+        "No neon, no gradients, no glow/bloom effects anywhere",
+        "Rounded corners are consistently 12–16px",
+        "Inter or Poppins font is loaded and applied globally",
+        "Left sidebar and top nav bar are present in the authenticated layout shell"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add dark theme color variables (#1E1E1E, #242424, #2C2C2C, #3FAF7F, #4A90E2), import Inter or Poppins from Google Fonts, set global font family, and define base styles with no gradients or glow effects."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom dark palette colors (bg-dark, bg-card, accent-green, accent-blue), set default border radius to 12-16px, and configure the Inter or Poppins font family."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create the authenticated layout shell component with left vertical sidebar, top navigation bar with notifications icon, and main content area. Use the dark theme colors from Tailwind config. Include role-based sidebar navigation links and logout button."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Build landing page with role selection and navigation to role-specific auth",
+      "acceptanceCriteria": [
+        "Landing page displays a centered card with correct title and subtitle",
+        "Three radio button options exist: Investor, Buyer, Seller",
+        "Continue button is disabled until a role is selected",
+        "Clicking Continue with Investor selected navigates to /auth/investor",
+        "Clicking Continue with Buyer selected navigates to /auth/buyer",
+        "Clicking Continue with Seller selected navigates to /auth/seller"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page with a centered dark card (#2C2C2C) displaying 'GreenGrid Exchange' title and 'Decentralized Renewable Energy Marketplace' subtitle. Include three radio buttons for role selection (Investor/Buyer/Seller) and a Continue button that is disabled until a role is selected. Wire the generated image frontend/public/assets/generated/greengrid-landing-bg.dim_1920x1080.png as the page background and frontend/public/assets/generated/greengrid-logo.dim_256x256.png as the logo mark."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for '/' pointing to LandingPage component. Ensure the landing page is the entry point for unauthenticated users."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Implement authentication UI with registration and login forms",
+      "acceptanceCriteria": [
+        "Registration form shows common fields for all roles",
+        "Investor registration form adds PAN Number field and shows verification badge",
+        "Submitting registration creates a user record in the canister",
+        "Login with correct credentials returns the user record and sets session",
+        "Session persists across page refresh via local storage",
+        "Unauthenticated users are redirected to the landing page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/auth/InvestorAuthPage.tsx",
+          "operation": "create",
+          "description": "Create Investor registration/login page at /auth/investor with tabs for Login and Register. Registration form includes Full Name, Email, Password, Phone Number, and PAN Number (mandatory). Show PAN Verification status badge (default: Not Verified). Login form includes Email and Password. On successful auth, store user record and role in local storage and redirect to /investor/dashboard."
+        },
+        {
+          "path": "frontend/src/pages/auth/BuyerAuthPage.tsx",
+          "operation": "create",
+          "description": "Create Buyer registration/login page at /auth/buyer with tabs for Login and Register. Registration form includes Full Name, Email, Password, Phone Number. Login form includes Email and Password. On successful auth, store user record and role in local storage and redirect to /buyer/dashboard."
+        },
+        {
+          "path": "frontend/src/pages/auth/SellerAuthPage.tsx",
+          "operation": "create",
+          "description": "Create Seller registration/login page at /auth/seller with tabs for Login and Register. Registration form includes Full Name, Email, Password, Phone Number. Login form includes Email and Password. On successful auth, store user record and role in local storage and redirect to /seller/dashboard."
+        },
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "create",
+          "description": "Create authentication hook that manages session state (user id, role, name, email) using local storage. Provide login, register, and logout functions that call backend methods and update state. Ensure session persists across page refresh."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for /auth/investor, /auth/buyer, /auth/seller pointing to respective auth page components. Wrap authenticated routes with a guard that redirects to / if no session exists."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Implement role-based route guards on the frontend",
+      "acceptanceCriteria": [
+        "Navigating to /investor/* while logged in as Buyer redirects to /buyer/dashboard",
+        "Navigating to /buyer/* while logged in as Seller redirects to /seller/dashboard",
+        "Navigating to /seller/* while logged in as Investor redirects to /investor/dashboard",
+        "Unauthenticated access to any dashboard route redirects to /"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/RoleGuard.tsx",
+          "operation": "create",
+          "description": "Create a RoleGuard component that reads the session role from useAuth hook. If no session, redirect to /. If session role does not match the required role for the route, redirect to the user's own dashboard (/investor/dashboard, /buyer/dashboard, or /seller/dashboard)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap /investor/* routes with RoleGuard requiring 'investor' role. Wrap /buyer/* routes with RoleGuard requiring 'buyer' role. Wrap /seller/* routes with RoleGuard requiring 'seller' role."
+        }
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "summary": "Build Investor Dashboard page with metrics and risk profile",
+      "acceptanceCriteria": [
+        "Five metric cards are visible at the top of the Investor Dashboard",
+        "P&L value is rendered in green when positive and red when negative",
+        "Risk profile badge appears on the dashboard with one of three labels",
+        "Sidebar links navigate to the correct investor sub-pages",
+        "Logout clears the session and redirects to /"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/investor/InvestorDashboard.tsx",
+          "operation": "create",
+          "description": "Create Investor Dashboard page at /investor/dashboard displaying five metric cards: Total Portfolio Value, Total Invested, Current P&L (green for positive, red for negative), Available Funds, Carbon Impact from Investments. Display automatic risk profile badge (Conservative/Moderate/Aggressive) calculated from investments. Use AppLayout with sidebar links: Dashboard, Portfolio, Discover Projects, Transactions, Funds, Profile, Logout."
+        },
+        {
+          "path": "frontend/src/hooks/useInvestorMetrics.ts",
+          "operation": "create",
+          "description": "Create hook to fetch and compute investor metrics from backend: sum investments for Total Invested, compute portfolio value, calculate P&L, fetch wallet balance, sum carbon impact, and compute risk profile from investment diversity and duration."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /investor/dashboard pointing to InvestorDashboard component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Build Investor Portfolio page with table and charts",
+      "acceptanceCriteria": [
+        "Portfolio table lists all investments for the logged-in investor",
+        "Status column shows 'Active' or 'Completed' as a badge",
+        "Pie chart shows allocation by project type or project name",
+        "Line graph shows portfolio value over time",
+        "Both charts use dark background (#2C2C2C) and the defined accent colors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/investor/InvestorPortfolio.tsx",
+          "operation": "create",
+          "description": "Create Investor Portfolio page at /investor/portfolio displaying a table with columns: Project Name, Amount Invested, Current Value, ROI%, Duration, Status (Active/Completed badge). Below the table, render a portfolio allocation pie chart and a performance line graph, both using dark theme (#2C2C2C background, #3FAF7F and #4A90E2 accent colors)."
+        },
+        {
+          "path": "frontend/src/hooks/useInvestorPortfolio.ts",
+          "operation": "create",
+          "description": "Create hook to fetch investor investments from backend and compute current value, ROI%, and portfolio allocation by project type."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /investor/portfolio pointing to InvestorPortfolio component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Build Investor Discover Projects page with investment modal",
+      "acceptanceCriteria": [
+        "Project cards display all six data points plus the progress bar",
+        "Risk Rating Low renders in green, Medium in amber, High in red",
+        "Funding progress bar reflects funded_amount / funding_goal",
+        "Invest modal validates that amount does not exceed wallet_balance",
+        "Successful investment updates wallet_balance and funded_amount in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/investor/DiscoverProjects.tsx",
+          "operation": "create",
+          "description": "Create Discover Projects page at /investor/discover displaying a grid of project cards. Each card shows: Project Name, Type (Solar/Wind/Biogas), Expected ROI%, Risk Rating (Low/Medium/High with color indicator: green/amber/red), Duration, Carbon Offset Potential, funding progress bar (funded_amount / funding_goal), and Invest button. Clicking Invest opens a modal to enter investment amount, validates against wallet_balance, then calls backend invest method."
+        },
+        {
+          "path": "frontend/src/hooks/useProjects.ts",
+          "operation": "create",
+          "description": "Create hook to fetch all projects from backend using getProjects method."
+        },
+        {
+          "path": "frontend/src/hooks/useInvest.ts",
+          "operation": "create",
+          "description": "Create hook with mutation to call backend invest method, passing investorId, projectId, and amount. On success, invalidate investor metrics and portfolio queries."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /investor/discover pointing to DiscoverProjects component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Build Investor Funds page with add/withdraw forms and transaction history",
+      "acceptanceCriteria": [
+        "Wallet Balance is shown prominently at the top",
+        "Add Funds increments wallet_balance and logs a credit WalletTransaction",
+        "Withdraw Funds decrements wallet_balance (blocked if insufficient) and logs a debit WalletTransaction",
+        "Transaction History table shows all wallet transactions for the user ordered by date descending"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/investor/InvestorFunds.tsx",
+          "operation": "create",
+          "description": "Create Investor Funds page at /investor/funds displaying current Wallet Balance at the top. Include Add Funds form (amount input + confirm button) that calls backend fundWallet method. Include Withdraw Funds form (amount input + confirm button) that calls backend withdrawFunds method and validates against wallet_balance. Display Transaction History table listing type, amount, and date (fetched via getWalletTransactions, ordered by date descending)."
+        },
+        {
+          "path": "frontend/src/hooks/useWallet.ts",
+          "operation": "create",
+          "description": "Create hook to fetch wallet balance and transactions for the logged-in user using getUser and getWalletTransactions backend methods. Provide mutations for fundWallet and withdrawFunds."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /investor/funds pointing to InvestorFunds component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Build Investor Transactions page with investments table",
+      "acceptanceCriteria": [
+        "Table shows all Investment records belonging to the logged-in investor",
+        "Rows are sorted by date descending",
+        "Status badge is color-coded (Active = green, Completed = gray)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/investor/InvestorTransactions.tsx",
+          "operation": "create",
+          "description": "Create Investor Transactions page at /investor/transactions displaying a table with columns: Investment Amount, Project Name, Date, Status (badge: Active=green, Completed=gray). Fetch data using getInvestorInvestments backend method and sort by date descending."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /investor/transactions pointing to InvestorTransactions component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "summary": "Build Buyer Dashboard page with energy metrics and green score",
+      "acceptanceCriteria": [
+        "Four metrics cards are displayed at the top",
+        "Green Score is a computed value visible on the card",
+        "Sidebar links navigate to the correct buyer sub-pages",
+        "Logout clears session and redirects to /"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/buyer/BuyerDashboard.tsx",
+          "operation": "create",
+          "description": "Create Buyer Dashboard page at /buyer/dashboard displaying four metric cards: Total Energy Purchased (kWh), CO₂ Reduced, Money Saved, Green Score (computed from energy purchases). Use AppLayout with sidebar links: Dashboard, Marketplace, Orders, Impact Analytics, Subscription, Profile, Logout."
+        },
+        {
+          "path": "frontend/src/hooks/useBuyerMetrics.ts",
+          "operation": "create",
+          "description": "Create hook to fetch buyer transactions using getBuyerTransactions backend method and compute total energy purchased, CO₂ reduced, money saved, and green score."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /buyer/dashboard pointing to BuyerDashboard component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Build Buyer Marketplace page with listings, filters, and purchase modal",
+      "acceptanceCriteria": [
+        "Cards display all five data fields plus Buy button",
+        "Filter by energy type (Solar/Wind/Biogas) works correctly",
+        "Price range filter hides cards outside the range",
+        "Sort by availability orders cards by available kWh descending",
+        "Buy action validates wallet balance, updates listing quantity and buyer wallet, and creates EnergyTransaction"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/buyer/BuyerMarketplace.tsx",
+          "operation": "create",
+          "description": "Create Buyer Marketplace page at /buyer/marketplace displaying energy listing cards showing: Seller Name, Energy Type, Available kWh, Price per unit, Carbon Saved per unit, Buy button. Include filter controls: by energy type (Solar/Wind/Biogas dropdown), by price range (min/max inputs), and sort by availability (descending). Clicking Buy opens a modal to confirm quantity, validates buyer wallet_balance, then calls backend buyEnergy method."
+        },
+        {
+          "path": "frontend/src/hooks/useListings.ts",
+          "operation": "create",
+          "description": "Create hook to fetch all listings using getListings backend method. Provide client-side filter and sort logic for energy type, price range, and availability."
+        },
+        {
+          "path": "frontend/src/hooks/useBuyEnergy.ts",
+          "operation": "create",
+          "description": "Create hook with mutation to call backend buyEnergy method, passing buyerId, listingId, and quantity. On success, invalidate listings and buyer metrics queries."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /buyer/marketplace pointing to BuyerMarketplace component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "summary": "Build Buyer Orders, Impact Analytics, and Subscription pages",
+      "acceptanceCriteria": [
+        "Orders table lists all energy purchases by the buyer",
+        "Impact Analytics page shows two charts with correct monthly data",
+        "Trees Equivalent is calculated as CO₂ saved / 21 kg per tree and displayed",
+        "Subscription form allows setting kWh amount and energy type",
+        "Subscription record is stored in the backend and visible on the page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/buyer/BuyerOrders.tsx",
+          "operation": "create",
+          "description": "Create Buyer Orders page at /buyer/orders displaying a table with columns: Seller, Units Purchased, Total Cost, CO₂ Saved, Date. Fetch data using getBuyerTransactions backend method."
+        },
+        {
+          "path": "frontend/src/pages/buyer/BuyerImpactAnalytics.tsx",
+          "operation": "create",
+          "description": "Create Buyer Impact Analytics page at /buyer/impact displaying bar/line charts for Monthly Energy Usage and Monthly CO₂ Reduction, plus a calculated Trees Equivalent display (CO₂ saved / 21 kg per tree). Use dark theme (#2C2C2C background, #3FAF7F and #4A90E2 accents) for charts."
+        },
+        {
+          "path": "frontend/src/pages/buyer/BuyerSubscription.tsx",
+          "operation": "create",
+          "description": "Create Buyer Subscription page at /buyer/subscription with a form to set up a fixed monthly purchase (kWh amount and energy type dropdown). Store subscription details in local state or backend (note: backend support for subscriptions is not explicit in the interface, so use local state or a generic backend method if available)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes /buyer/orders, /buyer/impact, /buyer/subscription pointing to respective Buyer page components wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "summary": "Build Seller Dashboard page with energy and revenue metrics",
+      "acceptanceCriteria": [
+        "Four metric cards are shown at the top of the Seller Dashboard",
+        "Values are computed from live canister data for the logged-in seller",
+        "Sidebar links navigate to correct seller sub-pages",
+        "Logout clears session and redirects to /"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/seller/SellerDashboard.tsx",
+          "operation": "create",
+          "description": "Create Seller Dashboard page at /seller/dashboard displaying four metric cards: Energy Available (total kWh across active listings), Energy Sold (total kWh from completed transactions), Revenue Earned, Active Listings count. Use AppLayout with sidebar links: Dashboard, Add Listing, Sales, Revenue Analytics, Forecast, Profile, Logout."
+        },
+        {
+          "path": "frontend/src/hooks/useSellerMetrics.ts",
+          "operation": "create",
+          "description": "Create hook to fetch seller listings using getListingsBySeller backend method and seller transactions to compute energy available, energy sold, revenue earned, and active listings count."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /seller/dashboard pointing to SellerDashboard component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "summary": "Build Seller Add Listing page with form",
+      "acceptanceCriteria": [
+        "All four form fields are present and validated before submission",
+        "Successful submission creates an EnergyListing record in the canister",
+        "The new listing appears immediately on the Buyer Marketplace page",
+        "A success confirmation message is shown after submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/seller/SellerAddListing.tsx",
+          "operation": "create",
+          "description": "Create Seller Add Listing page at /seller/add-listing with a form containing: Energy Type dropdown (Solar/Wind/Biogas), Quantity (kWh) input, Price per unit input, Availability Period toggle/input. Validate all fields before submission. On submit, call backend addListing method with sellerId and listing details. Show success confirmation and invalidate listings query."
+        },
+        {
+          "path": "frontend/src/hooks/useAddListing.ts",
+          "operation": "create",
+          "description": "Create hook with mutation to call backend addListing method. On success, invalidate seller metrics and listings queries."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route /seller/add-listing pointing to SellerAddListing component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "summary": "Build Seller Sales, Revenue Analytics, and Forecast pages",
+      "acceptanceCriteria": [
+        "Sales table lists all transactions where the seller is the provider",
+        "Revenue Analytics page shows three charts with dark theme styling",
+        "Forecast page computes and displays a projected revenue figure based on current data",
+        "All charts use the defined accent colors (#3FAF7F, #4A90E2) on dark backgrounds"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/seller/SellerSales.tsx",
+          "operation": "create",
+          "description": "Create Seller Sales page at /seller/sales displaying a table with columns: Buyer Name, Units Sold, Total Revenue, Date. Fetch transactions where seller_id matches logged-in seller."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerRevenueAnalytics.tsx",
+          "operation": "create",
+          "description": "Create Seller Revenue Analytics page at /seller/analytics displaying charts for Monthly Revenue, Units Sold per Month, and Average Price Trend. Use dark theme (#2C2C2C background, #3FAF7F and #4A90E2 accents)."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerForecast.tsx",
+          "operation": "create",
+          "description": "Create Seller Forecast page at /seller/forecast displaying projected next-month revenue computed from current active listings, average sales rate from historical transactions, and listing price."
+        },
+        {
+          "path": "frontend/src/hooks/useSellerSales.ts",
+          "operation": "create",
+          "description": "Create hook to fetch seller transactions and compute monthly revenue, units sold, average price, and forecast."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes /seller/sales, /seller/analytics, /seller/forecast pointing to respective Seller page components wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Implement profile management and notifications for all roles",
+      "acceptanceCriteria": [
+        "Profile page is accessible from each role's sidebar",
+        "Editing name or phone and saving updates the backend record",
+        "Investor profile page shows PAN number and pan_verified badge",
+        "Notifications icon in top nav shows an unread count badge",
+        "Clicking the notifications icon opens a dropdown list of recent notifications"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/profile/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create a shared Profile page accessible at /investor/profile, /buyer/profile, /seller/profile. Display form fields: Full Name (editable), Phone Number (editable). For Investors, show PAN Number (read-only) and PAN Verification status badge. Save button calls backend updateUserProfile method."
+        },
+        {
+          "path": "frontend/src/components/Layout/NotificationsDropdown.tsx",
+          "operation": "create",
+          "description": "Create a notifications dropdown component in the top nav bar showing an unread count badge. Clicking opens a dropdown list of recent notifications (e.g., 'Investment completed', 'Energy purchase confirmed', 'New listing available'). Store notifications in local state or fetch from backend if supported."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Add NotificationsDropdown component to the top navigation bar. Ensure Profile link in sidebar navigates to the correct /[role]/profile route."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes /investor/profile, /buyer/profile, /seller/profile pointing to ProfilePage component wrapped with RoleGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Integrate dark-themed charts across all analytics and portfolio pages",
+      "acceptanceCriteria": [
+        "Portfolio allocation pie chart is visible on the Investor Portfolio page",
+        "Performance line graph is visible on the Investor Portfolio page",
+        "Monthly energy and CO₂ charts are visible on the Buyer Impact Analytics page",
+        "Revenue and units charts are visible on the Seller Revenue Analytics page",
+        "All charts render with dark backgrounds and the defined accent palette"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/charts/DarkPieChart.tsx",
+          "operation": "create",
+          "description": "Create a reusable pie/donut chart component using a chart library (e.g., recharts or chart.js). Configure it with #2C2C2C background, #3FAF7F and #4A90E2 data series colors, white/light gray labels, and no gridline glow effects."
+        },
+        {
+          "path": "frontend/src/components/charts/DarkLineChart.tsx",
+          "operation": "create",
+          "description": "Create a reusable line chart component using a chart library. Configure it with #2C2C2C background, #3FAF7F and #4A90E2 data series colors, white/light gray axis labels, and no gridline glow effects."
+        },
+        {
+          "path": "frontend/src/components/charts/DarkBarChart.tsx",
+          "operation": "create",
+          "description": "Create a reusable bar chart component using a chart library. Configure it with #2C2C2C background, #3FAF7F and #4A90E2 data series colors, white/light gray axis labels, and no gridline glow effects."
+        },
+        {
+          "path": "frontend/src/pages/investor/InvestorPortfolio.tsx",
+          "operation": "modify",
+          "description": "Use DarkPieChart for portfolio allocation and DarkLineChart for performance graph."
+        },
+        {
+          "path": "frontend/src/pages/buyer/BuyerImpactAnalytics.tsx",
+          "operation": "modify",
+          "description": "Use DarkBarChart and DarkLineChart for monthly energy usage and CO₂ reduction charts."
+        },
+        {
+          "path": "frontend/src/pages/seller/SellerRevenueAnalytics.tsx",
+          "operation": "modify",
+          "description": "Use DarkLineChart and DarkBarChart for monthly revenue, units sold, and price trend charts."
+        }
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "summary": "Ensure responsive layout with mobile adaptations",
+      "acceptanceCriteria": [
+        "Sidebar collapses to a hamburger/drawer menu on screens < 768px",
+        "Metric cards reflow to a 2-column or 1-column grid on mobile",
+        "Tables scroll horizontally on narrow viewports",
+        "No horizontal overflow on any page at 375px width"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Add responsive behavior: on screens < 768px, hide the left sidebar and show a hamburger menu button in the top nav. Clicking the hamburger opens a mobile drawer with sidebar links. Use Tailwind responsive classes (md:, lg:) for layout breakpoints."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add responsive utility classes for metric card grids (grid-cols-1 on mobile, grid-cols-2 on tablet, grid-cols-4 on desktop). Ensure tables have overflow-x-auto on narrow viewports. Test at 375px width to prevent horizontal overflow."
+        }
+      ]
+    }
+  ]
+}

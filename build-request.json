@@ -1,0 +1,479 @@
+{
+  "kind": "build_request",
+  "title": "GreenGrid Exchange – Full-Stack Renewable Energy Platform",
+  "projectName": "GreenGrid Exchange",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-16",
+      "text": "Implement the global UI design system: dark theme with #1E1E1E/#242424 background, #2C2C2C card surfaces, #3FAF7F muted green and #4A90E2 soft blue accents. No gradients, no glow effects, subtle box-shadows only. Rounded corners 12–16px. Modern sans-serif typography (Inter or Poppins via Google Fonts). Left vertical sidebar + top navigation bar + main content area layout shell. Professional spacing and financial-dashboard feel similar to Stripe Dashboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Background: #1E1E1E or #242424",
+          "Cards: #2C2C2C",
+          "Accent: Muted green (#3FAF7F) and soft blue (#4A90E2)",
+          "No bright gradients",
+          "No glow effects",
+          "Subtle shadows only",
+          "Rounded corners (12px–16px)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use #1E1E1E or #242424 as the base background",
+        "Card components use #2C2C2C background",
+        "Interactive elements use #3FAF7F (green) and #4A90E2 (blue) as accent colors",
+        "No neon, no gradients, no glow/bloom effects anywhere",
+        "Rounded corners are consistently 12–16px",
+        "Inter or Poppins font is loaded and applied globally",
+        "Left sidebar and top nav bar are present in the authenticated layout shell"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Build the landing page: a minimal centered card with the title 'GreenGrid Exchange', subtitle 'Decentralized Renewable Energy Marketplace', radio button role selection (Investor / Buyer / Seller), and a Continue button. Clicking Continue redirects to the role-specific registration/login page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Minimal centered login card",
+          "Role Selection (Radio Buttons): Investor, Buyer, Seller",
+          "Continue button",
+          "User is redirected to role-specific login/register page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing page displays a centered card with correct title and subtitle",
+        "Three radio button options exist: Investor, Buyer, Seller",
+        "Continue button is disabled until a role is selected",
+        "Clicking Continue with Investor selected navigates to /auth/investor",
+        "Clicking Continue with Buyer selected navigates to /auth/buyer",
+        "Clicking Continue with Seller selected navigates to /auth/seller"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Implement the authentication system with registration and login. Common registration fields: Full Name, Email, Password, Phone Number. Investor-only additional field: PAN Number (mandatory) with a PAN Verification status badge. On the backend, store user records with fields: id, name, email, hashed password, role, pan_number, pan_verified (boolean, default false), wallet_balance (default 0). After successful login or registration, persist the authenticated session (principal/user id + role) in frontend state and local storage.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Common Fields: Full Name, Email, Password, Phone Number",
+          "Investor Only: PAN Number (mandatory), PAN Verification status badge",
+          "Store: role, pan_verified (boolean), wallet_balance (default 0)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Registration form shows common fields for all roles",
+        "Investor registration form adds PAN Number field and shows verification badge",
+        "Submitting registration creates a user record in the canister",
+        "Login with correct credentials returns the user record and sets session",
+        "Session persists across page refresh via local storage",
+        "Unauthenticated users are redirected to the landing page"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Implement role-based access control and routing. Investors can only access /investor/* routes. Buyers can only access /buyer/* routes. Sellers can only access /seller/* routes. Any attempt to access a route outside one's role redirects to the user's own dashboard. Implement route guards on the frontend using the stored session role.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Investors cannot access Buyer/Seller dashboards.",
+          "Buyers cannot access investment pages.",
+          "Sellers cannot access investor portfolio.",
+          "Role-based routing required."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating to /investor/* while logged in as Buyer redirects to /buyer/dashboard",
+        "Navigating to /buyer/* while logged in as Seller redirects to /seller/dashboard",
+        "Navigating to /seller/* while logged in as Investor redirects to /investor/dashboard",
+        "Unauthenticated access to any dashboard route redirects to /"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Implement the backend data schema in the Motoko actor: Users (id, name, email, passwordHash, role, pan_number, pan_verified, wallet_balance), Projects (id, name, type, roi, risk_level, duration, funding_goal, funded_amount), Investments (investor_id, project_id, amount, status, returns), EnergyListings (id, seller_id, energy_type, quantity, price, availability), EnergyTransactions (id, buyer_id, seller_id, units, amount, co2_saved, date), WalletTransactions (id, user_id, type, amount, date). Expose CRUD query and update methods for each entity.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Users:",
+          "Projects:",
+          "Investments:",
+          "EnergyListings:",
+          "EnergyTransactions:",
+          "WalletTransactions:"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All six data structures are defined as stable variables in the actor",
+        "Create/read/update operations exist for Users, Projects, Investments, EnergyListings, EnergyTransactions, WalletTransactions",
+        "Wallet balance updates atomically with wallet transactions",
+        "Investment creation decrements investor wallet_balance and increments project funded_amount"
+      ]
+    },
+    {
+      "id": "REQ-21",
+      "text": "Build the Investor Dashboard page (/investor/dashboard): top metrics cards showing Total Portfolio Value, Total Invested, Current P&L (green text for positive, red for negative), Available Funds, and Carbon Impact from Investments. Display an automatic risk profile badge (Conservative / Moderate / Aggressive) calculated from investment size, diversification across project types, and average duration. Sidebar navigation: Dashboard, Portfolio, Discover Projects, Transactions, Funds, Profile, Logout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Total Portfolio Value",
+          "Total Invested",
+          "Current P&L (green for profit, red for loss)",
+          "Available Funds",
+          "Carbon Impact from Investments",
+          "Risk Profile Engine",
+          "Conservative, Moderate, Aggressive"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Five metric cards are visible at the top of the Investor Dashboard",
+        "P&L value is rendered in green when positive and red when negative",
+        "Risk profile badge appears on the dashboard with one of three labels",
+        "Sidebar links navigate to the correct investor sub-pages",
+        "Logout clears the session and redirects to /"
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Build the Investor Portfolio page (/investor/portfolio): a table with columns Project Name, Amount Invested, Current Value, ROI%, Duration, Status (Active/Completed). Below the table, render a portfolio allocation pie chart and a performance line graph, both styled for the dark theme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Portfolio allocation pie chart",
+          "Performance line graph",
+          "Project Name, Amount Invested, Current Value, ROI %, Duration, Status (Active/Completed)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Portfolio table lists all investments for the logged-in investor",
+        "Status column shows 'Active' or 'Completed' as a badge",
+        "Pie chart shows allocation by project type or project name",
+        "Line graph shows portfolio value over time",
+        "Both charts use dark background (#2C2C2C) and the defined accent colors"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Build the Investor Discover Projects page (/investor/discover): a grid of renewable project cards each showing Project Name, Type (Solar/Wind/Biogas), Expected ROI%, Risk Rating (Low/Medium/High) with color indicator, Duration, Carbon Offset Potential, a funding progress bar, and an Invest button. Clicking Invest opens a modal to enter an investment amount, which deducts from wallet_balance and creates an Investment record.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Project Name",
+          "Type (Solar/Wind/Biogas)",
+          "Expected ROI %",
+          "Risk Rating (Low/Medium/High)",
+          "Duration",
+          "Carbon Offset Potential",
+          "Funding Progress Bar",
+          "Invest Button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Project cards display all six data points plus the progress bar",
+        "Risk Rating Low renders in green, Medium in amber, High in red",
+        "Funding progress bar reflects funded_amount / funding_goal",
+        "Invest modal validates that amount does not exceed wallet_balance",
+        "Successful investment updates wallet_balance and funded_amount in the backend"
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Build the Investor Funds page (/investor/funds): displays current Wallet Balance, Add Funds form (amount input + confirm button), Withdraw Funds form (amount input + confirm button), and a Transaction History table listing type, amount, and date. Both add and withdraw actions create WalletTransaction records and update the user's wallet_balance.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Add Funds",
+          "Withdraw Funds",
+          "Wallet Balance",
+          "Transaction History"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Wallet Balance is shown prominently at the top",
+        "Add Funds increments wallet_balance and logs a credit WalletTransaction",
+        "Withdraw Funds decrements wallet_balance (blocked if insufficient) and logs a debit WalletTransaction",
+        "Transaction History table shows all wallet transactions for the user ordered by date descending"
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Build the Investor Transactions page (/investor/transactions): a table listing all investments made by the investor with columns: Investment Amount, Project Name, Date, Status.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Investment amount",
+          "Project name",
+          "Date",
+          "Status"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Table shows all Investment records belonging to the logged-in investor",
+        "Rows are sorted by date descending",
+        "Status badge is color-coded (Active = green, Completed = gray)"
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Build the Buyer Dashboard page (/buyer/dashboard): top metrics cards showing Total Energy Purchased (kWh), CO₂ Reduced, Money Saved, and Green Score. Sidebar navigation: Dashboard, Marketplace, Orders, Impact Analytics, Subscription, Profile, Logout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Total Energy Purchased (kWh)",
+          "CO₂ Reduced",
+          "Money Saved",
+          "Green Score"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Four metrics cards are displayed at the top",
+        "Green Score is a computed value visible on the card",
+        "Sidebar links navigate to the correct buyer sub-pages",
+        "Logout clears session and redirects to /"
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "Build the Buyer Marketplace page (/buyer/marketplace): energy listing cards showing Seller Name, Energy Type, Available kWh, Price per unit, Carbon Saved per unit, and a Buy button. Include filter controls by energy type, filter by price range, and sort by availability. Clicking Buy deducts from buyer's wallet_balance, decrements listing quantity, and creates an EnergyTransaction record.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Seller Name",
+          "Energy Type",
+          "Available kWh",
+          "Price per unit",
+          "Carbon Saved per unit",
+          "Buy Button",
+          "Filter by energy type",
+          "Filter by price",
+          "Sort by availability"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cards display all five data fields plus Buy button",
+        "Filter by energy type (Solar/Wind/Biogas) works correctly",
+        "Price range filter hides cards outside the range",
+        "Sort by availability orders cards by available kWh descending",
+        "Buy action validates wallet balance, updates listing quantity and buyer wallet, and creates EnergyTransaction"
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "Build the Buyer Orders page (/buyer/orders): a table listing EnergyTransactions for the logged-in buyer with columns Seller, Units Purchased, Total Cost, CO₂ Saved, Date. Build the Buyer Impact Analytics page (/buyer/impact): bar/line charts for Monthly Energy Usage and Monthly CO₂ Reduction, plus a calculated Trees Equivalent display. Build the Buyer Subscription page (/buyer/subscription): allow the buyer to set up a fixed monthly purchase (e.g., 100 kWh/month from Solar) that auto-deducts from their wallet on a simulated monthly cycle.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Seller, Units purchased, Total cost, CO₂ saved, Date",
+          "Monthly Energy Usage",
+          "Monthly CO₂ Reduction",
+          "Trees Equivalent Calculation",
+          "Subscribe to fixed monthly purchase"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Orders table lists all energy purchases by the buyer",
+        "Impact Analytics page shows two charts with correct monthly data",
+        "Trees Equivalent is calculated as CO₂ saved / 21 kg per tree and displayed",
+        "Subscription form allows setting kWh amount and energy type",
+        "Subscription record is stored in the backend and visible on the page"
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "text": "Build the Seller Dashboard page (/seller/dashboard): top metrics cards showing Energy Available (total kWh across active listings), Energy Sold (total kWh across completed transactions), Revenue Earned, and Active Listings count. Sidebar navigation: Dashboard, Add Listing, Sales, Revenue Analytics, Forecast, Profile, Logout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Energy Available",
+          "Energy Sold",
+          "Revenue Earned",
+          "Active Listings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Four metric cards are shown at the top of the Seller Dashboard",
+        "Values are computed from live canister data for the logged-in seller",
+        "Sidebar links navigate to correct seller sub-pages",
+        "Logout clears session and redirects to /"
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "text": "Build the Seller Add Listing page (/seller/add-listing): a form with fields Energy Type (Solar/Wind/Biogas dropdown), Quantity (kWh), Price per unit, and Availability Period. Submitting creates an EnergyListing record in the backend and makes it appear on the Buyer Marketplace.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Energy Type",
+          "Quantity (kWh)",
+          "Price per unit",
+          "Availability period",
+          "Submit creates listing in marketplace"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All four form fields are present and validated before submission",
+        "Successful submission creates an EnergyListing record in the canister",
+        "The new listing appears immediately on the Buyer Marketplace page",
+        "A success confirmation message is shown after submission"
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Build the Seller Sales page (/seller/sales): a table of EnergyTransactions involving the logged-in seller with columns Buyer Name, Units Sold, Total Revenue, Date. Build the Seller Revenue Analytics page (/seller/analytics): charts for Monthly Revenue, Units Sold per Month, and Average Price Trend. Build the Seller Forecast page (/seller/forecast): display a projected next-month revenue estimation computed from current active listings, average sales rate from historical transactions, and listing price.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Buyer Name, Units Sold, Total Revenue, Date",
+          "Monthly revenue",
+          "Units sold per month",
+          "Average price trend",
+          "Expected next month revenue"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sales table lists all transactions where the seller is the provider",
+        "Revenue Analytics page shows three charts with dark theme styling",
+        "Forecast page computes and displays a projected revenue figure based on current data",
+        "All charts use the defined accent colors (#3FAF7F, #4A90E2) on dark backgrounds"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Implement shared profile management and notifications for all roles. Each role's Profile page (/[role]/profile) allows editing Full Name, Phone Number, and (for Investors) viewing PAN verification status. A notifications panel in the top nav bar shows system notifications (investment completed, energy purchase confirmed, new listing available). Profile changes are persisted to the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Profile Management",
+          "Notifications",
+          "For All Roles"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile page is accessible from each role's sidebar",
+        "Editing name or phone and saving updates the backend record",
+        "Investor profile page shows PAN number and pan_verified badge",
+        "Notifications icon in top nav shows an unread count badge",
+        "Clicking the notifications icon opens a dropdown list of recent notifications"
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Integrate dark-themed charts across all analytics and portfolio pages using a chart library. Use line charts for performance over time and revenue trends. Use pie/donut charts for portfolio allocation. Use bar charts for monthly energy usage and CO₂ reduction. All charts must use #2C2C2C as the chart background, #3FAF7F and #4A90E2 as data series colors, white/light gray axis labels, and no gridline glow effects.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Portfolio growth",
+          "Energy usage",
+          "CO₂ reduction",
+          "Revenue analytics",
+          "Allocation distribution",
+          "Charts must follow dark theme styling"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Portfolio allocation pie chart is visible on the Investor Portfolio page",
+        "Performance line graph is visible on the Investor Portfolio page",
+        "Monthly energy and CO₂ charts are visible on the Buyer Impact Analytics page",
+        "Revenue and units charts are visible on the Seller Revenue Analytics page",
+        "All charts render with dark backgrounds and the defined accent palette"
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "text": "Ensure the platform is fully responsive (desktop-first) with graceful adaptation to tablet and mobile viewports. The sidebar should collapse to a hamburger menu on mobile. Cards and tables must reflow to single-column on small screens. Maintain professional spacing and no layout overflow on any viewport.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Responsive layout",
+          "Desktop-first design"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sidebar collapses to a hamburger/drawer menu on screens < 768px",
+        "Metric cards reflow to a 2-column or 1-column grid on mobile",
+        "Tables scroll horizontally on narrow viewports",
+        "No horizontal overflow on any page at 375px width"
+      ]
+    }
+  ],
+  "constraints": [
+    "No neon colors, glow effects, or bright gradients anywhere in the UI",
+    "All Motoko logic must remain in a single actor file (backend/main.mo)",
+    "Do not modify any files listed in frontend.immutablePaths",
+    "Authentication must not rely on Internet Identity – use email/password stored in the canister",
+    "No external databases – all persistence via Internet Computer canister stable variables"
+  ],
+  "nonGoals": [
+    "Real blockchain/crypto wallet integration or on-chain token transfers",
+    "Third-party payment processing (Stripe or otherwise)",
+    "Real PAN verification via external government API",
+    "Real-time WebSocket features or live price feeds",
+    "Mobile app or PWA packaging",
+    "Email/SMS notifications via external services",
+    "Hogwarts / Harry Potter theming from existing features – this is a separate standalone platform"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal dark abstract background with subtle green energy grid lines and soft circuit pattern, suitable for a fintech landing page (greengrid-landing-bg.dim_1920x1080.png)",
+      "GreenGrid Exchange logo mark: a stylized green leaf integrated with a power/grid icon on a transparent background (greengrid-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

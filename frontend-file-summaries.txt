@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that sets up TanStack Router with all routes for landing, auth, investor, buyer, and seller pages, wrapped in AuthProvider for session management.",
+  "frontend/src/pages/buyer/BuyerMarketplace.tsx": "Buyer marketplace page showing energy listing cards with filter controls (energy type, price range, availability sort) and a buy modal with wallet balance validation.",
+  "frontend/src/pages/buyer/BuyerOrders.tsx": "Buyer orders page displaying a sorted table of all energy purchase transactions with seller, units, cost, CO₂ saved, and date columns.",
+  "frontend/src/pages/buyer/BuyerImpactAnalytics.tsx": "Buyer impact analytics page with summary metric cards and dark-themed bar/line charts for monthly energy usage and CO₂ reduction, plus trees equivalent calculation.",
+  "frontend/src/pages/buyer/BuyerSubscription.tsx": "Buyer subscription page allowing users to set up fixed monthly energy purchases with energy type selection, kWh amount, and a process-now button backed by localStorage persistence.",
+  "frontend/src/pages/seller/SellerDashboard.tsx": "Seller dashboard with four metric cards (energy available, sold, revenue, active listings) and a preview table of active listings fetched from the backend.",
+  "frontend/src/pages/seller/SellerAddListing.tsx": "Seller add listing form with energy type selector, quantity/price inputs, availability toggle, and success/error feedback that creates a listing in the backend.",
+  "frontend/src/pages/seller/SellerSales.tsx": "Seller sales page showing a sorted table of all energy transactions where the logged-in seller is the provider, sourced from localStorage-backed seller transaction store.",
+  "frontend/src/pages/seller/SellerRevenueAnalytics.tsx": "Seller revenue analytics page with three dark-themed charts: monthly revenue bar chart, units sold bar chart, and average price trend line chart.",
+  "frontend/src/pages/seller/SellerForecast.tsx": "Seller forecast page computing projected next-month revenue using a blended model of historical sales rate and current inventory, with confidence level and methodology explanation.",
+  "frontend/src/pages/profile/ProfilePage.tsx": "Shared profile page for all roles showing editable name/phone fields, read-only email, investor PAN verification badge, wallet balance, and save functionality backed by the backend.",
+  "frontend/src/components/auth/RoleGuard.tsx": "Route guard component that redirects unauthenticated users to the landing page and wrong-role users to their correct dashboard.",
+  "frontend/src/hooks/useAuth.ts": "Authentication hook managing session state in localStorage with login/logout functions, removing unused useEffect import."
+}

@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* GreenGrid Dark Theme */
+    --background: 0.14 0 0;
+    --foreground: 0.93 0 0;
+    --card: 0.18 0 0;
+    --card-foreground: 0.93 0 0;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.93 0 0;
+    --primary: 0.62 0.13 155;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.93 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.58 0 0;
+    --accent: 0.22 0 0;
+    --accent-foreground: 0.93 0 0;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.26 0 0;
+    --input: 0.26 0 0;
+    --ring: 0.62 0.13 155;
+
+    /* Brand accent colors */
+    --green: 0.62 0.13 155;
+    --blue: 0.58 0.14 240;
+
+    --chart-1: 0.62 0.13 155;
+    --chart-2: 0.58 0.14 240;
+    --chart-3: 0.72 0.12 80;
+    --chart-4: 0.65 0.15 30;
+    --chart-5: 0.55 0.18 300;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.93 0 0;
+    --sidebar-primary: 0.62 0.13 155;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.93 0 0;
+    --sidebar-border: 0.26 0 0;
+    --sidebar-ring: 0.62 0.13 155;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: #1e1e1e;
+    color: #e8e8e8;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4a4a4a;
+  }
+}
+
+@layer components {
+  .metric-card {
+    @apply rounded-2xl p-5 border border-[#2e2e2e] transition-all duration-200;
+    background-color: #2c2c2c;
+  }
+
+  .metric-card:hover {
+    border-color: #3a3a3a;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150;
+    color: #9a9a9a;
+  }
+
+  .sidebar-link:hover {
+    background-color: #2c2c2c;
+    color: #e8e8e8;
+  }
+
+  .sidebar-link.active {
+    background-color: #2c2c2c;
+    color: #3faf7f;
+  }
+
+  .sidebar-link.active svg {
+    color: #3faf7f;
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table th {
+    @apply text-left py-3 px-4 font-medium;
+    color: #6a6a6a;
+    border-bottom: 1px solid #2e2e2e;
+  }
+
+  .data-table td {
+    @apply py-3 px-4;
+    border-bottom: 1px solid #252525;
+    color: #c8c8c8;
+  }
+
+  .data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .data-table tr:hover td {
+    background-color: #252525;
+  }
+
+  .form-input {
+    @apply w-full px-3 py-2.5 rounded-xl text-sm outline-none transition-all duration-150;
+    background-color: #252525;
+    border: 1px solid #2e2e2e;
+    color: #e8e8e8;
+  }
+
+  .form-input:focus {
+    border-color: #3faf7f;
+  }
+
+  .form-input::placeholder {
+    color: #5a5a5a;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 flex items-center gap-2;
+    background-color: #3faf7f;
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background-color: #35a070;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 flex items-center gap-2;
+    background-color: #2c2c2c;
+    color: #c8c8c8;
+    border: 1px solid #2e2e2e;
+  }
+
+  .btn-secondary:hover {
+    background-color: #333;
+    color: #e8e8e8;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold mb-4;
+    color: #e8e8e8;
+  }
+
+  .page-header {
+    @apply mb-6;
+  }
+
+  .page-header h1 {
+    @apply text-2xl font-semibold;
+    color: #e8e8e8;
+  }
+
+  .page-header p {
+    @apply text-sm mt-1;
+    color: #6a6a6a;
+  }
+}

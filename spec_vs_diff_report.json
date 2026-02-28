@@ -1,0 +1,142 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T08:01:40.099Z",
+  "summary": "The diff implements a comprehensive full-stack renewable energy platform covering most of the 19 requirements. The majority of frontend pages, backend schema, auth system, routing/guards, charts, and layout are present. However, several specific acceptance criteria are missing or only partially implemented based on the visible diff evidence, particularly around stable variables in Motoko, some backend endpoints, image assets, and certain page-level features.",
+  "missing_requirements": [
+    {
+      "id": "REQ-20",
+      "requirement": "All six data structures must be defined as stable variables in the Motoko actor; Investment creation decrements investor wallet_balance and increments project funded_amount atomically.",
+      "reason": "The backend/main.mo uses Map.empty<> for state (let users = Map.empty, let projects = Map.empty, etc.) which are NOT stable variables. The constraint requires all persistence via stable variables but the file shows only let bindings, not stable var declarations.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "requirement": "Authentication must not rely on Internet Identity – use email/password stored in the canister.",
+      "reason": "The frontend wraps the entire app in InternetIdentityProvider in main.tsx and useActor.ts imports and uses useInternetIdentity() to get an identity for the actor. This introduces Internet Identity as a dependency in the actor creation flow, violating the constraint.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "requirement": "Notifications panel shows system notifications persisted in or fetched from the backend.",
+      "reason": "Notifications are entirely hardcoded mock data in NotificationsDropdown.tsx via getDefaultNotifications returning static strings rather than being fetched from or persisted to the canister backend.",
+      "evidence": [
+        "frontend/src/components/Layout/NotificationsDropdown.tsx"
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "requirement": "Subscription record is stored in the backend and visible on the page; subscription auto-deducts from wallet on a simulated monthly cycle.",
+      "reason": "BuyerSubscription page is listed as imported in App.tsx but its implementation is not present in the visible diff. The backend/main.mo (truncated) does not show a Subscription entity or related CRUD methods.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "requirement": "Seller Forecast page computes projected next-month revenue from current active listings, average sales rate from historical transactions, and listing price.",
+      "reason": "SellerForecast is imported in App.tsx but its implementation file is not present in the visible diff files. Cannot confirm the forecast computation is implemented.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Inter or Poppins font must be loaded via Google Fonts and applied globally.",
+      "reason": "index.css uses @apply font-sans but no Google Fonts import for Inter or Poppins is visible in index.css or any HTML/config file in the diff.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "requirement": "Two required images must be generated: greengrid-landing-bg.dim_1920x1080.png and greengrid-logo.dim_256x256.png.",
+      "reason": "No image asset files appear anywhere in the diff. Neither image file is listed as added.",
+      "evidence": []
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity provider and identity-based actor initialization are fully implemented and wrapped around the entire app.",
+      "reason": "The build request explicitly forbids Internet Identity authentication. Yet InternetIdentityProvider wraps the app in main.tsx, useInternetIdentity.ts is a full implementation, and useActor.ts uses the II identity to create the actor and calls _initializeAccessControlWithSecret.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "AccessControl mixin with MixinAuthorization and AccessControl.hasPermission is integrated into the Motoko actor with a _initializeAccessControlWithSecret admin token flow.",
+      "reason": "The build request does not mention any access control mixin, admin token, or caffeineAdminToken pattern. This is an additional authorization layer not requested in the spec.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Seller transactions are tracked via localStorage as a workaround for a missing backend endpoint.",
+      "reason": "The build request requires all persistence via Internet Computer canister stable variables. Using localStorage for seller transaction data is an unspecified workaround that violates the no-external-databases constraint.",
+      "evidence": [
+        "frontend/src/hooks/useSellerTransactions.ts"
+      ]
+    },
+    {
+      "description": "A userProfiles Map keyed by Principal is maintained alongside the users Map in the Motoko actor, providing a duplicate profile store.",
+      "reason": "The spec defines a single Users data structure. A second separate userProfiles map keyed by Principal was not requested and duplicates user storage.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Layout/AppLayout.tsx",
+    "frontend/src/components/Layout/NotificationsDropdown.tsx",
+    "frontend/src/components/auth/RoleGuard.tsx",
+    "frontend/src/components/charts/DarkBarChart.tsx",
+    "frontend/src/components/charts/DarkLineChart.tsx",
+    "frontend/src/components/charts/DarkPieChart.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useAuth.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSellerTransactions.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/authContext.tsx",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/auth/AuthPage.tsx",
+    "frontend/src/pages/buyer/BuyerDashboard.tsx",
+    "frontend/src/pages/buyer/BuyerImpactAnalytics.tsx",
+    "frontend/src/pages/buyer/BuyerMarketplace.tsx",
+    "frontend/src/pages/buyer/BuyerOrders.tsx",
+    "frontend/src/pages/buyer/BuyerSubscription.tsx",
+    "frontend/src/pages/investor/DiscoverProjects.tsx",
+    "frontend/src/pages/investor/InvestorDashboard.tsx",
+    "frontend/src/pages/investor/InvestorFunds.tsx",
+    "frontend/src/pages/investor/InvestorPortfolio.tsx",
+    "frontend/src/pages/investor/InvestorTransactions.tsx",
+    "frontend/src/pages/profile/ProfilePage.tsx",
+    "frontend/src/pages/seller/SellerAddListing.tsx",
+    "frontend/src/pages/seller/SellerDashboard.tsx",
+    "frontend/src/pages/seller/SellerForecast.tsx",
+    "frontend/src/pages/seller/SellerRevenueAnalytics.tsx",
+    "frontend/src/pages/seller/SellerSales.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

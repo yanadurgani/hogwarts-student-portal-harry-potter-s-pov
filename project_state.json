@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build GreenGrid Exchange – a full-stack decentralized renewable energy platform with three role-based user experiences (Investor, Buyer, Seller). Professional SaaS UI with dark minimal theme (#1E1E1E/#242424 background, #2C2C2C cards, muted green #3FAF7F and soft blue #4A90E2 accents), no neon/glow effects, clean Inter/Poppins typography, left sidebar + top nav layout. Includes role-based authentication, separate dashboards, wallet system, charts, and persistence.",
+  "architectural_notes": [
+    "Three distinct user roles (Investor, Buyer, Seller) each with completely separate dashboards, sidebars, and features; role stored in auth state.",
+    "Role-based routing enforced at application level — no cross-role page access allowed.",
+    "Wallet system shared across roles: wallet_balance tracked per user, supports add/withdraw/auto-deduction.",
+    "Dark minimal theme: #1E1E1E/#242424 background, #2C2C2C cards, muted green #3FAF7F + soft blue #4A90E2 accents; no neon, no glow, subtle shadows only.",
+    "Charts required for portfolio growth, energy usage, CO₂ reduction, revenue analytics — must follow dark theme styling.",
+    "Investor risk profile engine auto-classifies (Conservative/Moderate/Aggressive) based on investment size, diversification, and duration."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal dark abstract background with subtle green energy grid lines and soft circuit pattern, suitable for a fintech landing page (greengrid-landing-bg.dim_1920x1080.png)\n- GreenGrid Exchange logo mark: a stylized green leaf integrated with a power/grid icon on a transparent background (greengrid-logo.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-the-global-visual-system-across-the-app-using-the-provided-palette-midnight-navy-0b1a2b-as-primary-background-deep-gryffindor-maroon-5c0f1c-metallic-gold-d4af37-warm-candle-amber-ffcc66-magical-blue-glow-4da6ff-soft-parchment-beige-f3e5c0-and-apply-cinematic-shadows-depth-parchment-old-paper-textures-ink-bleed-heading-styling-gold-embossed-title-styling-and-wax-seal-textured-button-styling-consistently-across-all-pages",
+      "title": "Implement the global visual system across the app using the provided palette (Midnight Navy #0b1a2b as primary background, Deep Gryffindor Maroon #5c0f1c, Metallic Gold #d4af37, Warm Candle Amber #ffcc66, Magical Blue Glow #4da6ff, Soft Parchment Beige #f3e5c0) and apply cinematic shadows/depth, parchment/old paper textures, ink-bleed heading styling, gold-embossed title styling, and wax-seal textured button styling consistently across all pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-global-environment-effects-that-can-be-enabled-on-all-pages-subtle-moving-starry-sky-background-animated-floating-candles-slow-drift-flickering-glow-magical-dust-particles-soft-fog-layer-at-the-bottom-light-rays-from-top-corners-parallax-scrolling-layers-and-smooth-400ms-cinematic-transitions-between-ui-states",
+      "title": "Add global environment effects that can be enabled on all pages: subtle moving starry-sky background, animated floating candles (slow drift + flickering glow), magical dust particles, soft fog layer at the bottom, light rays from top corners, parallax scrolling layers, and smooth ~400ms cinematic transitions between UI states.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-global-interactions-a-custom-wand-cursor-golden-spark-particle-burst-on-click-tap-soft-glow-aura-on-hover-focus-magical-shimmer-loading-animation-and-an-always-available-navbar-audio-toggle-with-a-gold-speaker-icon-and-smooth-fade-in-out-transitions",
+      "title": "Implement global interactions: a custom wand cursor, golden spark particle burst on click/tap, soft glow aura on hover/focus, magical shimmer loading animation, and an always-available navbar audio toggle with a gold speaker icon and smooth fade in/out transitions.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-toggleable-sound-design-system-with-layered-ambient-audio-and-contextual-sfx-castle-ambient-background-low-volume-candle-crackle-wand-click-on-buttons-magical-chime-on-page-switching-owl-hoot-for-new-messages-and-sparkle-sound-when-spells-activate",
+      "title": "Add a toggleable sound design system with layered ambient audio and contextual SFX: castle ambient background (low volume), candle crackle, wand click on buttons, magical chime on page switching, owl hoot for new messages, and sparkle sound when spells activate.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-enchanted-book-style-page-flip-transition-used-when-navigating-between-the-6-pages-and-ensure-navigation-is-fully-functional-no-dead-ends-with-cinematic-routing-transitions",
+      "title": "Create an enchanted book-style page flip transition used when navigating between the 6 pages, and ensure navigation is fully functional (no dead ends) with cinematic routing transitions.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-page-1-great-hall-login-hogwarts-castle-at-night-background-floating-candles-at-top-a-title-reading-welcome-back-mr-potter-with-magical-smoke-animation-a-parchment-styled-login-card-with-ink-styled-inputs-and-a-gold-glowing-enter-hogwarts-button-that-triggers-page-flip-sound-and-enters-the-portal-experience",
+      "title": "Build Page 1 (Great Hall Login): Hogwarts castle at night background, floating candles at top, a title reading “Welcome Back, Mr. Potter” with magical smoke animation, a parchment-styled login card with ink-styled inputs, and a gold glowing “Enter Hogwarts” button that triggers page flip + sound and enters the portal experience.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-page-2-common-room-dashboard-warm-gryffindor-lighting-animated-house-crest-centerpiece-real-time-animated-house-points-counter-a-student-profile-card-name-house-year-patronus-and-interactive-glowing-navigation-cards-for-house-points-spellbook-potions-lab-marauder-s-map-owl-messages-class-schedule-assignments-cards-animate-on-hover-with-glow-and-navigate-to-relevant-sections-pages",
+      "title": "Build Page 2 (Common Room Dashboard): warm Gryffindor lighting, animated house crest centerpiece, real-time animated House Points counter, a student profile card (name, house, year, patronus), and interactive glowing navigation cards for: House Points, Spellbook, Potions Lab, Marauder’s Map, Owl Messages, Class Schedule, Assignments; cards animate on hover with glow and navigate to relevant sections/pages.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-page-3-house-points-render-a-large-animated-hourglass-visualization-gold-number-increase-animation-a-leaderboard-of-all-houses-spark-animation-when-points-increase-and-a-button-that-simulates-earning-points-updates-counters-and-leaderboard-appropriately",
+      "title": "Build Page 3 (House Points): render a large animated hourglass visualization, gold number increase animation, a leaderboard of all houses, spark animation when points increase, and a button that simulates earning points (updates counters and leaderboard appropriately).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-page-4-spellbook-display-a-large-interactive-ancient-book-in-the-center-with-page-flip-animation-a-spell-list-with-hover-glow-rune-effect-and-clicking-a-spell-triggers-a-small-themed-animation-e-g-lumos-glow-expelliarmus-spark-and-plays-a-sparkle-sfx-when-enabled-include-an-assignment-tracker-section-inside-the-spellbook-completing-tasks-awards-house-points",
+      "title": "Build Page 4 (Spellbook): display a large interactive ancient book in the center with page flip animation, a spell list with hover glow/rune effect, and clicking a spell triggers a small themed animation (e.g., Lumos glow, Expelliarmus spark) and plays a sparkle SFX (when enabled). Include an assignment tracker section inside the spellbook; completing tasks awards House Points.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-page-5-potions-lab-create-a-dungeon-aesthetic-with-an-animated-bubbling-cauldron-and-steam-smoke-effects-potion-recipe-cards-with-ingredient-hover-glow-and-a-brew-action-that-triggers-a-color-changing-potion-effect-and-awards-house-points",
+      "title": "Build Page 5 (Potions Lab): create a dungeon aesthetic with an animated bubbling cauldron and steam/smoke effects, potion recipe cards with ingredient hover glow, and a Brew action that triggers a color-changing potion effect and awards House Points.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-page-6-marauder-s-map-owl-messages-as-a-split-screen-layout-left-side-parchment-marauder-s-map-with-ink-reveal-animation-footprints-walking-animation-and-an-activation-button-labeled-i-solemnly-swear-right-side-owl-mail-interface-with-letters-sliding-in-wax-seal-breaking-animation-on-open-unread-glow-indicator-message-notification-counter-and-owl-hoot-sound-on-new-message-when-enabled",
+      "title": "Build Page 6 (Marauder’s Map + Owl Messages) as a split-screen layout: left side parchment Marauder’s Map with ink-reveal animation, footprints walking animation, and an activation button labeled “I solemnly swear…”; right side Owl Mail interface with letters sliding in, wax seal breaking animation on open, unread glow indicator, message notification counter, and owl hoot sound on new message (when enabled).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-additional-functional-modules-requested-1-student-id-card-generator-2-editable-class-schedule-3-assignment-checklist-4-achievement-badge-system-5-daily-magical-challenge-6-patronus-quiz-generator-and-7-an-admin-professor-panel-that-can-manage-house-points-integrate-these-features-into-the-relevant-pages-sections-so-they-are-accessible-and-usable",
+      "title": "Implement additional functional modules requested: (1) Student ID card generator, (2) editable class schedule, (3) assignment checklist, (4) achievement badge system, (5) daily magical challenge, (6) patronus quiz generator, and (7) an Admin/Professor panel that can manage House Points. Integrate these features into the relevant pages/sections so they are accessible and usable.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-persistence-for-portal-state-at-minimum-student-profile-house-points-assignments-schedule-messages-achievements-audio-setting-lumos-nox-mode-time-of-day-background-preference-support-persistence-via-internet-computer-canister-storage-and-or-browser-local-storage-as-appropriate-ensure-state-restores-on-refresh",
+      "title": "Add persistence for portal state (at minimum: student profile, house points, assignments, schedule, messages, achievements, audio setting, Lumos/Nox mode, time-of-day background preference). Support persistence via Internet Computer canister storage and/or browser local storage as appropriate; ensure state restores on refresh.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-extra-immersive-features-lumos-nox-toggle-light-dark-mode-dynamic-background-based-on-time-of-day-fireplace-animation-in-the-dashboard-a-hidden-mischief-managed-easter-egg-occasional-scar-glow-effect-and-subtle-phoenix-sound-moments-in-emotional-sections-all-audio-dependent-on-the-global-audio-toggle",
+      "title": "Implement extra immersive features: Lumos/Nox toggle (light/dark mode), dynamic background based on time of day, fireplace animation in the dashboard, a hidden “Mischief Managed” easter egg, occasional scar glow effect, and subtle phoenix sound moments in emotional sections (all audio dependent on the global audio toggle).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-entire-site-is-fully-responsive-desktop-tablet-mobile-while-maintaining-magical-effects-performance-degrade-or-reduce-particle-counts-animation-complexity-on-low-power-devices-and-maintain-accessibility-basics-keyboard-navigation-focus-states-readable-contrast",
+      "title": "Ensure the entire site is fully responsive (desktop/tablet/mobile) while maintaining magical effects performance: degrade or reduce particle counts/animation complexity on low-power devices, and maintain accessibility basics (keyboard navigation, focus states, readable contrast).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-global-ui-design-system-dark-theme-with-1e1e1e-242424-background-2c2c2c-card-surfaces-3faf7f-muted-green-and-4a90e2-soft-blue-accents-no-gradients-no-glow-effects-subtle-box-shadows-only-rounded-corners-12-16px-modern-sans-serif-typography-inter-or-poppins-via-google-fonts-left-vertical-sidebar-top-navigation-bar-main-content-area-layout-shell-professional-spacing-and-financial-dashboard-feel-similar-to-stripe-dashboard",
+      "title": "Implement the global UI design system: dark theme with #1E1E1E/#242424 background, #2C2C2C card surfaces, #3FAF7F muted green and #4A90E2 soft blue accents. No gradients, no glow effects, subtle box-shadows only. Rounded corners 12–16px. Modern sans-serif typography (Inter or Poppins via Google Fonts). Left vertical sidebar + top navigation bar + main content area layout shell. Professional spacing and financial-dashboard feel similar to Stripe Dashboard.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-landing-page-a-minimal-centered-card-with-the-title-greengrid-exchange-subtitle-decentralized-renewable-energy-marketplace-radio-button-role-selection-investor-buyer-seller-and-a-continue-button-clicking-continue-redirects-to-the-role-specific-registration-login-page",
+      "title": "Build the landing page: a minimal centered card with the title 'GreenGrid Exchange', subtitle 'Decentralized Renewable Energy Marketplace', radio button role selection (Investor / Buyer / Seller), and a Continue button. Clicking Continue redirects to the role-specific registration/login page.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-authentication-system-with-registration-and-login-common-registration-fields-full-name-email-password-phone-number-investor-only-additional-field-pan-number-mandatory-with-a-pan-verification-status-badge-on-the-backend-store-user-records-with-fields-id-name-email-hashed-password-role-pan-number-pan-verified-boolean-default-false-wallet-balance-default-0-after-successful-login-or-registration-persist-the-authenticated-session-principal-user-id-role-in-frontend-state-and-local-storage",
+      "title": "Implement the authentication system with registration and login. Common registration fields: Full Name, Email, Password, Phone Number. Investor-only additional field: PAN Number (mandatory) with a PAN Verification status badge. On the backend, store user records with fields: id, name, email, hashed password, role, pan_number, pan_verified (boolean, default false), wallet_balance (default 0). After successful login or registration, persist the authenticated session (principal/user id + role) in frontend state and local storage.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-role-based-access-control-and-routing-investors-can-only-access-investor-routes-buyers-can-only-access-buyer-routes-sellers-can-only-access-seller-routes-any-attempt-to-access-a-route-outside-one-s-role-redirects-to-the-user-s-own-dashboard-implement-route-guards-on-the-frontend-using-the-stored-session-role",
+      "title": "Implement role-based access control and routing. Investors can only access /investor/* routes. Buyers can only access /buyer/* routes. Sellers can only access /seller/* routes. Any attempt to access a route outside one's role redirects to the user's own dashboard. Implement route guards on the frontend using the stored session role.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-investor-dashboard-page-investor-dashboard-top-metrics-cards-showing-total-portfolio-value-total-invested-current-p-l-green-text-for-positive-red-for-negative-available-funds-and-carbon-impact-from-investments-display-an-automatic-risk-profile-badge-conservative-moderate-aggressive-calculated-from-investment-size-diversification-across-project-types-and-average-duration-sidebar-navigation-dashboard-portfolio-discover-projects-transactions-funds-profile-logout",
+      "title": "Build the Investor Dashboard page (/investor/dashboard): top metrics cards showing Total Portfolio Value, Total Invested, Current P&L (green text for positive, red for negative), Available Funds, and Carbon Impact from Investments. Display an automatic risk profile badge (Conservative / Moderate / Aggressive) calculated from investment size, diversification across project types, and average duration. Sidebar navigation: Dashboard, Portfolio, Discover Projects, Transactions, Funds, Profile, Logout.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-investor-portfolio-page-investor-portfolio-a-table-with-columns-project-name-amount-invested-current-value-roi-duration-status-active-completed-below-the-table-render-a-portfolio-allocation-pie-chart-and-a-performance-line-graph-both-styled-for-the-dark-theme",
+      "title": "Build the Investor Portfolio page (/investor/portfolio): a table with columns Project Name, Amount Invested, Current Value, ROI%, Duration, Status (Active/Completed). Below the table, render a portfolio allocation pie chart and a performance line graph, both styled for the dark theme.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-investor-discover-projects-page-investor-discover-a-grid-of-renewable-project-cards-each-showing-project-name-type-solar-wind-biogas-expected-roi-risk-rating-low-medium-high-with-color-indicator-duration-carbon-offset-potential-a-funding-progress-bar-and-an-invest-button-clicking-invest-opens-a-modal-to-enter-an-investment-amount-which-deducts-from-wallet-balance-and-creates-an-investment-record",
+      "title": "Build the Investor Discover Projects page (/investor/discover): a grid of renewable project cards each showing Project Name, Type (Solar/Wind/Biogas), Expected ROI%, Risk Rating (Low/Medium/High) with color indicator, Duration, Carbon Offset Potential, a funding progress bar, and an Invest button. Clicking Invest opens a modal to enter an investment amount, which deducts from wallet_balance and creates an Investment record.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-investor-funds-page-investor-funds-displays-current-wallet-balance-add-funds-form-amount-input-confirm-button-withdraw-funds-form-amount-input-confirm-button-and-a-transaction-history-table-listing-type-amount-and-date-both-add-and-withdraw-actions-create-wallettransaction-records-and-update-the-user-s-wallet-balance",
+      "title": "Build the Investor Funds page (/investor/funds): displays current Wallet Balance, Add Funds form (amount input + confirm button), Withdraw Funds form (amount input + confirm button), and a Transaction History table listing type, amount, and date. Both add and withdraw actions create WalletTransaction records and update the user's wallet_balance.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-investor-transactions-page-investor-transactions-a-table-listing-all-investments-made-by-the-investor-with-columns-investment-amount-project-name-date-status",
+      "title": "Build the Investor Transactions page (/investor/transactions): a table listing all investments made by the investor with columns: Investment Amount, Project Name, Date, Status.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-buyer-dashboard-page-buyer-dashboard-top-metrics-cards-showing-total-energy-purchased-kwh-co-reduced-money-saved-and-green-score-sidebar-navigation-dashboard-marketplace-orders-impact-analytics-subscription-profile-logout",
+      "title": "Build the Buyer Dashboard page (/buyer/dashboard): top metrics cards showing Total Energy Purchased (kWh), CO₂ Reduced, Money Saved, and Green Score. Sidebar navigation: Dashboard, Marketplace, Orders, Impact Analytics, Subscription, Profile, Logout.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-buyer-marketplace-page-buyer-marketplace-energy-listing-cards-showing-seller-name-energy-type-available-kwh-price-per-unit-carbon-saved-per-unit-and-a-buy-button-include-filter-controls-by-energy-type-filter-by-price-range-and-sort-by-availability-clicking-buy-deducts-from-buyer-s-wallet-balance-decrements-listing-quantity-and-creates-an-energytransaction-record",
+      "title": "Build the Buyer Marketplace page (/buyer/marketplace): energy listing cards showing Seller Name, Energy Type, Available kWh, Price per unit, Carbon Saved per unit, and a Buy button. Include filter controls by energy type, filter by price range, and sort by availability. Clicking Buy deducts from buyer's wallet_balance, decrements listing quantity, and creates an EnergyTransaction record.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-buyer-orders-page-buyer-orders-a-table-listing-energytransactions-for-the-logged-in-buyer-with-columns-seller-units-purchased-total-cost-co-saved-date-build-the-buyer-impact-analytics-page-buyer-impact-bar-line-charts-for-monthly-energy-usage-and-monthly-co-reduction-plus-a-calculated-trees-equivalent-display-build-the-buyer-subscription-page-buyer-subscription-allow-the-buyer-to-set-up-a-fixed-monthly-purchase-e-g-100-kwh-month-from-solar-that-auto-deducts-from-their-wallet-on-a-simulated-monthly-cycle",
+      "title": "Build the Buyer Orders page (/buyer/orders): a table listing EnergyTransactions for the logged-in buyer with columns Seller, Units Purchased, Total Cost, CO₂ Saved, Date. Build the Buyer Impact Analytics page (/buyer/impact): bar/line charts for Monthly Energy Usage and Monthly CO₂ Reduction, plus a calculated Trees Equivalent display. Build the Buyer Subscription page (/buyer/subscription): allow the buyer to set up a fixed monthly purchase (e.g., 100 kWh/month from Solar) that auto-deducts from their wallet on a simulated monthly cycle.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-seller-dashboard-page-seller-dashboard-top-metrics-cards-showing-energy-available-total-kwh-across-active-listings-energy-sold-total-kwh-across-completed-transactions-revenue-earned-and-active-listings-count-sidebar-navigation-dashboard-add-listing-sales-revenue-analytics-forecast-profile-logout",
+      "title": "Build the Seller Dashboard page (/seller/dashboard): top metrics cards showing Energy Available (total kWh across active listings), Energy Sold (total kWh across completed transactions), Revenue Earned, and Active Listings count. Sidebar navigation: Dashboard, Add Listing, Sales, Revenue Analytics, Forecast, Profile, Logout.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-seller-add-listing-page-seller-add-listing-a-form-with-fields-energy-type-solar-wind-biogas-dropdown-quantity-kwh-price-per-unit-and-availability-period-submitting-creates-an-energylisting-record-in-the-backend-and-makes-it-appear-on-the-buyer-marketplace",
+      "title": "Build the Seller Add Listing page (/seller/add-listing): a form with fields Energy Type (Solar/Wind/Biogas dropdown), Quantity (kWh), Price per unit, and Availability Period. Submitting creates an EnergyListing record in the backend and makes it appear on the Buyer Marketplace.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-seller-sales-page-seller-sales-a-table-of-energytransactions-involving-the-logged-in-seller-with-columns-buyer-name-units-sold-total-revenue-date-build-the-seller-revenue-analytics-page-seller-analytics-charts-for-monthly-revenue-units-sold-per-month-and-average-price-trend-build-the-seller-forecast-page-seller-forecast-display-a-projected-next-month-revenue-estimation-computed-from-current-active-listings-average-sales-rate-from-historical-transactions-and-listing-price",
+      "title": "Build the Seller Sales page (/seller/sales): a table of EnergyTransactions involving the logged-in seller with columns Buyer Name, Units Sold, Total Revenue, Date. Build the Seller Revenue Analytics page (/seller/analytics): charts for Monthly Revenue, Units Sold per Month, and Average Price Trend. Build the Seller Forecast page (/seller/forecast): display a projected next-month revenue estimation computed from current active listings, average sales rate from historical transactions, and listing price.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-shared-profile-management-and-notifications-for-all-roles-each-role-s-profile-page-role-profile-allows-editing-full-name-phone-number-and-for-investors-viewing-pan-verification-status-a-notifications-panel-in-the-top-nav-bar-shows-system-notifications-investment-completed-energy-purchase-confirmed-new-listing-available-profile-changes-are-persisted-to-the-backend",
+      "title": "Implement shared profile management and notifications for all roles. Each role's Profile page (/[role]/profile) allows editing Full Name, Phone Number, and (for Investors) viewing PAN verification status. A notifications panel in the top nav bar shows system notifications (investment completed, energy purchase confirmed, new listing available). Profile changes are persisted to the backend.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-dark-themed-charts-across-all-analytics-and-portfolio-pages-using-a-chart-library-use-line-charts-for-performance-over-time-and-revenue-trends-use-pie-donut-charts-for-portfolio-allocation-use-bar-charts-for-monthly-energy-usage-and-co-reduction-all-charts-must-use-2c2c2c-as-the-chart-background-3faf7f-and-4a90e2-as-data-series-colors-white-light-gray-axis-labels-and-no-gridline-glow-effects",
+      "title": "Integrate dark-themed charts across all analytics and portfolio pages using a chart library. Use line charts for performance over time and revenue trends. Use pie/donut charts for portfolio allocation. Use bar charts for monthly energy usage and CO₂ reduction. All charts must use #2C2C2C as the chart background, #3FAF7F and #4A90E2 as data series colors, white/light gray axis labels, and no gridline glow effects.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-platform-is-fully-responsive-desktop-first-with-graceful-adaptation-to-tablet-and-mobile-viewports-the-sidebar-should-collapse-to-a-hamburger-menu-on-mobile-cards-and-tables-must-reflow-to-single-column-on-small-screens-maintain-professional-spacing-and-no-layout-overflow-on-any-viewport",
+      "title": "Ensure the platform is fully responsive (desktop-first) with graceful adaptation to tablet and mobile viewports. The sidebar should collapse to a hamburger menu on mobile. Cards and tables must reflow to single-column on small screens. Maintain professional spacing and no layout overflow on any viewport.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build landing page with minimal centered login card: title 'GreenGrid Exchange', subtitle, role selection (Investor/Buyer/Seller radio buttons), and Continue button that redirects to role-specific login/register page.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement authentication system with common registration fields (Full Name, Email, Password, Phone) plus Investor-only PAN Number field and PAN verification badge. Store role, pan_verified, and wallet_balance.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Build Investor Dashboard: sidebar (Dashboard, Portfolio, Discover Projects, Transactions, Funds, Profile, Logout), metrics cards (Portfolio Value, Total Invested, P&L, Available Funds, Carbon Impact), and automatic risk profile badge (Conservative/Moderate/Aggressive).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Build Investor Portfolio page: investment table (Project Name, Amount, Current Value, ROI%, Duration, Status), allocation pie chart, and performance line graph.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Build Investor Discover Projects page: renewable project cards (Name, Type, Expected ROI%, Risk Rating, Duration, Carbon Offset, Funding Progress Bar, Invest Button).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Build Investor Funds page: Add/Withdraw Funds, Wallet Balance display, and Transaction History.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Build Investor Transactions page: list of investment transactions (amount, project name, date, status).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Build Buyer Dashboard: sidebar (Dashboard, Marketplace, Orders, Impact Analytics, Subscription, Profile, Logout), metrics cards (Total Energy Purchased kWh, CO₂ Reduced, Money Saved, Green Score).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Build Buyer Marketplace page: energy listing cards (Seller Name, Energy Type, Available kWh, Price/unit, Carbon Saved/unit, Buy Button) with filters by energy type/price and sort by availability.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Build Buyer Orders page (transaction list: Seller, Units Purchased, Total Cost, CO₂ Saved, Date), Impact Analytics page (monthly energy/CO₂ charts, trees equivalent), and Subscription mode (fixed monthly purchase with auto wallet deduction).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Build Seller Dashboard: sidebar (Dashboard, Add Listing, Sales, Revenue Analytics, Forecast, Profile, Logout), metrics cards (Energy Available, Energy Sold, Revenue Earned, Active Listings).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Build Seller Add Listing page (form: Energy Type, Quantity kWh, Price/unit, Availability Period), Sales page (table: Buyer Name, Units Sold, Revenue, Date), Revenue Analytics (monthly charts), and Forecast page (AI-estimated next month revenue).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement role-based access control: strict routing so Investors cannot access Buyer/Seller pages, Buyers cannot access investment pages, Sellers cannot access investor portfolio.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement database schema: Users, Projects, Investments, EnergyListings, EnergyTransactions, WalletTransactions tables with specified fields.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement global UI design system: dark theme (#1E1E1E/#242424 background, #2C2C2C cards, #3FAF7F/#4A90E2 accents), no glow/gradients, subtle shadows, 12–16px rounded corners, Inter/Poppins typography, left sidebar + top nav layout.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Implement the backend data schema in the Motoko actor: Users (id, name, email, passwordHash, role, pan_number, pan_verified, wallet_balance), Projects (id, name, type, roi, risk_level, duration, funding_goal, funded_amount), Investments (investor_id, project_id, amount, status, returns), EnergyListings (id, seller_id, energy_type, quantity, price, availability), EnergyTransactions (id, buyer_id, seller_id, units, amount, co2_saved, date), WalletTransactions (id, user_id, type, amount, date). Expose CRUD query and update methods for each entity.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Hogwarts Student Portal – Harry Potter’s POV",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
